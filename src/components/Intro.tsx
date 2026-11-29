@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { scrollToId } from './motion'
+import { asset } from '../asset'
 
 /** Low-key editorial spec type: small, tight, uppercase grotesk. */
 const SPEC = 'font-grotesk text-[10px] font-medium uppercase leading-[1.15] tracking-[0.01em] md:text-[11px]'
@@ -206,14 +207,14 @@ export function Intro() {
         <div className="pointer-events-none absolute inset-0 z-10">
           <div className="absolute bottom-[-6svh] left-[-14vw] h-[78svh] sm:left-[4vw] md:h-[92svh] lg:left-[10vw]" style={left}>
             <img
-              src="/img/statue-left.webp"
+              src={asset('img/statue-left.webp')}
               alt="Marble statue of a draped goddess"
               className={`h-full w-auto max-w-none transition-[opacity,transform] duration-[2000ms] ease-museum ${loaded ? 'translate-y-0 opacity-100' : 'translate-y-[6%] opacity-0'}`}
             />
           </div>
           <div className="absolute bottom-[-6svh] right-[-16vw] h-[80svh] sm:right-[3vw] md:h-[94svh] lg:right-[9vw]" style={right}>
             <img
-              src="/img/statue-right.webp"
+              src={asset('img/statue-right.webp')}
               alt="Marble statue of Apollo with a lyre"
               className={`h-full w-auto max-w-none transition-[opacity,transform] delay-150 duration-[2000ms] ease-museum ${loaded ? 'translate-y-0 opacity-100' : 'translate-y-[6%] opacity-0'}`}
             />

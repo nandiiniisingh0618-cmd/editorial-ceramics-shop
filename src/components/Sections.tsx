@@ -4,6 +4,7 @@ import { SectionTitle } from './SectionTitle'
 import { ArrowRight, BlockIcon, HalfBowlIcon, HexagonIcon, SemiCircleIcon, VesselIcon } from './Icons'
 import { FadeUp, RevealImage, useMagnetic, useParallax } from './motion'
 import { ConstructionMark } from './Monogram'
+import { asset } from '../asset'
 
 /** Faint Renaissance construction drawn behind a section, drifting on scroll. */
 function Watermark({ className = '' }: { className?: string }) {
@@ -44,11 +45,11 @@ export function CuratedEdit() {
         <div className="order-1 md:order-2">
           <div className="relative">
             <RevealImage className="aspect-square bg-plaster">
-              <img src="/img/bird-room.jpg" alt="Ceramic heron on a stone mantel in a plaster-walled living room" className="h-full w-full object-cover" />
+              <img src={asset('img/bird-room.jpg')} alt="Ceramic heron on a stone mantel in a plaster-walled living room" className="h-full w-full object-cover" />
             </RevealImage>
             {/* studio cut-out inset, overlapping the lifestyle frame */}
             <RevealImage delay={350} className="absolute -bottom-8 -left-4 w-[34%] border-[6px] border-white bg-plaster shadow-[0_20px_40px_-20px_rgba(14,25,64,0.25)] md:-left-10">
-              <img src="/img/bird.jpg" alt="The Heron, studio view" className="aspect-[4/5] h-full w-full object-cover mix-blend-multiply" />
+              <img src={asset('img/bird.jpg')} alt="The Heron, studio view" className="aspect-[4/5] h-full w-full object-cover mix-blend-multiply" />
             </RevealImage>
           </div>
           <div className="mt-12 flex justify-between pl-[30%] text-[10px] uppercase tracking-[0.18em] text-stone md:pl-[26%]">
@@ -90,9 +91,9 @@ export function CuratedEdit() {
 /* ------------------------------------------------------------------ */
 
 const ARTISANS = [
-  { name: 'Henrik Aalto', role: 'Stoneware & Wood Firing', img: '/img/artisan1.jpg', origin: 'Helsinki' },
-  { name: 'Margaux Seo', role: 'Porcelain & Glaze Chemistry', img: '/img/artisan2.jpg', origin: 'Seoul' },
-  { name: 'Ilias Marinos', role: 'Plaster & Classical Form', img: '/img/artisan3.jpg', origin: 'Athens' },
+  { name: 'Henrik Aalto', role: 'Stoneware & Wood Firing', img: asset('img/artisan1.jpg'), origin: 'Helsinki' },
+  { name: 'Margaux Seo', role: 'Porcelain & Glaze Chemistry', img: asset('img/artisan2.jpg'), origin: 'Seoul' },
+  { name: 'Ilias Marinos', role: 'Plaster & Classical Form', img: asset('img/artisan3.jpg'), origin: 'Athens' },
 ]
 
 export function Artisans() {
@@ -144,14 +145,14 @@ export function Artisans() {
 
 type Product = { name: string; code: string; price: string; img: string; life: string; place: string }
 const PRODUCTS: (Product | 'feature')[] = [
-  { name: 'Tenmoku Moon Jar', code: 'KRM-0142', price: '€1,280', img: '/img/jar.jpg', life: '/img/jar-life.jpg', place: 'Provence' },
-  { name: 'Celadon Fold No. 3', code: 'KRM-0131', price: '€2,400', img: '/img/celadon.jpg', life: '/img/celadon-life.jpg', place: 'Copenhagen' },
+  { name: 'Tenmoku Moon Jar', code: 'KRM-0142', price: '€1,280', img: asset('img/jar.jpg'), life: asset('img/jar-life.jpg'), place: 'Provence' },
+  { name: 'Celadon Fold No. 3', code: 'KRM-0131', price: '€2,400', img: asset('img/celadon.jpg'), life: asset('img/celadon-life.jpg'), place: 'Copenhagen' },
   'feature',
-  { name: 'Selene Horse, Fragment', code: 'KRM-0087', price: '€4,900', img: '/img/horse.jpg', life: '/img/horse-life.jpg', place: 'The Library' },
-  { name: 'Ash-Glazed Vessel', code: 'KRM-0156', price: '€860', img: '/img/ashpot.jpg', life: '/img/ashpot-life.jpg', place: 'The Salon' },
-  { name: 'Linea Bottle', code: 'KRM-0119', price: '€540', img: '/img/stripe.jpg', life: '/img/stripe-life.jpg', place: 'Hotel Suite' },
-  { name: 'Ochre Dove', code: 'KRM-0163', price: '€420', img: '/img/ochrebird.jpg', life: '/img/ochrebird-life.jpg', place: 'Santorini' },
-  { name: 'Faience Column', code: 'KRM-0108', price: '€1,150', img: '/img/turquoise.jpg', life: '/img/turquoise-life.jpg', place: 'Paris' },
+  { name: 'Selene Horse, Fragment', code: 'KRM-0087', price: '€4,900', img: asset('img/horse.jpg'), life: asset('img/horse-life.jpg'), place: 'The Library' },
+  { name: 'Ash-Glazed Vessel', code: 'KRM-0156', price: '€860', img: asset('img/ashpot.jpg'), life: asset('img/ashpot-life.jpg'), place: 'The Salon' },
+  { name: 'Linea Bottle', code: 'KRM-0119', price: '€540', img: asset('img/stripe.jpg'), life: asset('img/stripe-life.jpg'), place: 'Hotel Suite' },
+  { name: 'Ochre Dove', code: 'KRM-0163', price: '€420', img: asset('img/ochrebird.jpg'), life: asset('img/ochrebird-life.jpg'), place: 'Santorini' },
+  { name: 'Faience Column', code: 'KRM-0108', price: '€1,150', img: asset('img/turquoise.jpg'), life: asset('img/turquoise-life.jpg'), place: 'Paris' },
 ]
 
 export function Collection({ onAdd }: { onAdd: () => void }) {
@@ -168,7 +169,7 @@ export function Collection({ onAdd }: { onAdd: () => void }) {
               <RevealImage delay={k * 80} className="aspect-square">
                 <div className="relative flex h-full w-full flex-col justify-between overflow-hidden bg-cobalt p-5 text-white md:p-7">
                   <img
-                    src="/img/amphora-cobalt.jpg"
+                    src={asset('img/amphora-cobalt.jpg')}
                     alt=""
                     className="absolute inset-0 h-full w-full object-cover opacity-35 mix-blend-luminosity transition-[opacity,transform] duration-[1200ms] ease-museum group-hover:scale-[1.04] group-hover:opacity-55"
                   />
@@ -248,9 +249,9 @@ function MoreButton({ label }: { label: string }) {
 /* ------------------------------------------------------------------ */
 
 const JOURNAL = [
-  { cat: 'Essay — 12 min', title: 'Craftsmanship & Form', img: '/img/porcelain.jpg', date: '2026.09.18' },
-  { cat: 'Archive — 08 min', title: 'The Studio Process', img: '/img/studio.jpg', date: '2026.08.29' },
-  { cat: 'Research — 15 min', title: 'Material Studies', img: '/img/minerals.jpg', date: '2026.08.02' },
+  { cat: 'Essay — 12 min', title: 'Craftsmanship & Form', img: asset('img/porcelain.jpg'), date: '2026.09.18' },
+  { cat: 'Archive — 08 min', title: 'The Studio Process', img: asset('img/studio.jpg'), date: '2026.08.29' },
+  { cat: 'Research — 15 min', title: 'Material Studies', img: asset('img/minerals.jpg'), date: '2026.08.02' },
 ]
 
 export function Journal() {
@@ -295,8 +296,8 @@ export function Journal() {
 /* ------------------------------------------------------------------ */
 
 const FOCUS = [
-  { img: '/img/hands.jpg', title: 'Hands at the Wheel', note: 'On patience as a material' },
-  { img: '/img/muses.jpg', title: 'The Three Muses', note: 'Classical form, recast in blue', tint: true },
+  { img: asset('img/hands.jpg'), title: 'Hands at the Wheel', note: 'On patience as a material' },
+  { img: asset('img/muses.jpg'), title: 'The Three Muses', note: 'Classical form, recast in blue', tint: true },
 ]
 
 export function BrandFocus() {

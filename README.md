@@ -66,16 +66,40 @@ vite.config.ts          React + Tailwind plugins, `@` → `src` alias, Figma Mak
 The `@` alias maps to `src/`, so `@/components/Header` works alongside relative
 imports.
 
+## Deployment
+
+Pushing to `main` triggers `.github/workflows/deploy.yml`, which type-checks,
+builds, and publishes `dist/` to GitHub Pages. The workflow enables the Pages
+site itself on its first run, so no manual settings change is needed.
+
+Live at **https://nandiiniisingh0618-cmd.github.io/editorial-ceramics-shop/**
+
+### Paths and the deployment base
+
+A GitHub Pages project site is served from `/<repo>/`, not the domain root, so
+every asset URL needs that prefix. `vite.config.ts` reads `FIGMA_PUBLIC_URL`
+into Vite's `base`, and the workflow feeds it from the Pages base URL.
+
+Vite rewrites asset references it can see — HTML attributes, CSS `url()`,
+imported modules — but **not root-absolute paths written as plain strings in
+JavaScript**. `src/asset.ts` exists for those:
+
+```ts
+import { asset } from '../asset'
+
+<img src={asset('img/hero-1.jpg')} />   // correct
+<img src="/img/hero-1.jpg" />           // 404s on any sub-path deploy
+```
+
+Anything under `public/` referenced from a `.ts`/`.tsx` file must go through
+`asset()`, with no leading slash.
+
 ## Notes
 
 - **Static site.** The bag counter is local React state; there is no backend,
   cart persistence, or checkout. Adding one means wiring a real commerce API.
-- **Not indexable yet.** `.figma/make/site.json` sets `robots.index: false`,
-  which emits `robots.txt` with `Disallow: /` and a `noindex` meta tag. Flip it
-  to `true` before you want search engines to crawl a deployment.
 - **No Git LFS.** `.gitattributes` marks binaries as `binary` rather than
   routing them through LFS, so the repo clones correctly without `git-lfs`
   installed.
-- **Deploying.** `npm run build` produces a fully static `dist/`. Set
-  `FIGMA_PUBLIC_URL` if the site is served from a sub-path (GitHub Pages at
-  `/<repo>/`, for example); otherwise `base` stays `/`.
+- **Indexable.** `.figma/make/site.json` sets `robots.index: true`. Set it back
+  to `false` to emit `robots.txt` with `Disallow: /` and a `noindex` meta tag.

@@ -1,8 +1,9 @@
 import { useState, type SVGProps } from 'react'
 import { SectionTitle } from './SectionTitle'
 import { RevealImage } from './motion'
+import { asset } from '../asset'
 
-const IMG = '/img/living.jpg'
+const IMG = asset('img/living.jpg')
 
 // Positions are percentages of the 16:9 photograph.
 const SPOTS = [

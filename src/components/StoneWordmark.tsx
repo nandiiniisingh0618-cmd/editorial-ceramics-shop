@@ -1,6 +1,7 @@
 import { useId, type CSSProperties } from 'react'
+import { asset } from '../asset'
 
-const SRC = '/img/keramos-letters.png'
+const SRC = asset('img/keramos-letters.png')
 const W = 1664
 const H = 404
 

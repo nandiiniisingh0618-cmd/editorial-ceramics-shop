@@ -1,24 +1,25 @@
 import { useEffect, useState } from 'react'
 import { ArrowLeft, ArrowRight } from './Icons'
 import { Bracket } from './Bracket'
+import { asset } from '../asset'
 
 const SLIDES = [
   {
-    img: '/img/hero-1.jpg',
+    img: asset('img/hero-1.jpg'),
     title: 'The Art of Stillness',
     sub: 'Autumn Collection',
     stamp: 'Edition 01 — 09.2026 / 12.2026',
     caption: 'Ember Vessel on travertine — Villa Ammos, Paros',
   },
   {
-    img: '/img/hero-2.jpg',
+    img: asset('img/hero-2.jpg'),
     title: 'Fragments of Olympus',
     sub: 'Marble & Memory',
     stamp: 'Edition 02 — 10.2026 / 01.2027',
     caption: 'Selene Horse, Pentelic marble — Kolonaki, Athens',
   },
   {
-    img: '/img/hero-3.jpg',
+    img: asset('img/hero-3.jpg'),
     title: 'Celadon Hours',
     sub: 'Studies in Glaze',
     stamp: 'Edition 03 — 11.2026 / 02.2027',
