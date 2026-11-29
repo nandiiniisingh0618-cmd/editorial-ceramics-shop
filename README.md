@@ -68,7 +68,7 @@ imports.
 
 ## Deployment
 
-### Vercel (primary)
+### Vercel
 
 Import the repo at vercel.com — `vercel.json` already pins everything, so the
 defaults need no adjusting:
@@ -94,16 +94,11 @@ Content-hashed files under `/assets/` are served with a one-year immutable
 `Cache-Control`; `index.html` and everything in `public/` keep Vercel's
 defaults so updates appear immediately.
 
-### GitHub Pages (also configured)
-
-`.github/workflows/deploy.yml` publishes to Pages on every push to `main`. It
-is independent of Vercel and can be deleted if Vercel is the only target —
-note that running both leaves two indexable copies of the site.
-
 ### Paths and the deployment base
 
-Vercel serves from the domain root, but a Pages project site serves from
-`/<repo>/`, so asset URLs must not assume either. `src/asset.ts` handles this.
+Vercel serves from the domain root, so `base` is `/`. `src/asset.ts` keeps
+asset URLs correct anyway, which is what makes a sub-path deploy (GitHub
+Pages, a reverse proxy, a preview under a prefix) work without code changes.
 
 Vite rewrites asset references it can see — HTML attributes, CSS `url()`,
 imported modules — but **not root-absolute paths written as plain strings in
