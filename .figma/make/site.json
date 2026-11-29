@@ -1,0 +1,10 @@
+{
+  "description": "Explore and shop curated ceramic objects, discover independent artisans, and browse exhibitions and stories celebrating contemporary craft and design.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}

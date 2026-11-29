@@ -1,0 +1,21 @@
+# Normalize line endings for text files.
+* text=auto eol=lf
+
+# Binary assets — store verbatim, never diff or merge.
+# (Git LFS is intentionally NOT used: the whole public/img set is ~4 MB,
+# well inside normal Git limits, so the repo stays clonable without
+# git-lfs installed and without burning LFS bandwidth quota.)
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.gif  binary
+*.webp binary
+*.ico  binary
+*.avif binary
+*.mp4  binary
+*.webm binary
+*.woff  binary
+*.woff2 binary
+*.ttf   binary
+*.otf   binary
+*.pdf   binary

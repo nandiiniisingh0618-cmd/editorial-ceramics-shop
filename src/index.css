@@ -1,0 +1,151 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;800;900&family=Kalnia:wght@200;300;400&family=Cinzel:wght@400;500&family=Cinzel+Decorative:wght@400;700&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap');
+@import 'tailwindcss';
+
+@theme {
+  --color-cobalt: #16245a; /* unified dark blue — accents */
+  --color-cobalt-deep: #0e1940;
+  --color-ink: #16245a; /* body text shares the dark blue */
+  --color-stone: #767676;
+  --color-plaster: #f2f2f2;
+  --color-stage: #eaeaea;
+  --color-hair: #e5e5e5;
+  --font-display: 'Cormorant Garamond', 'Times New Roman', serif;
+  --font-didone: 'Bodoni Moda', 'Didot', serif;
+  --font-inscription: 'Kalnia', 'Bodoni Moda', serif;
+  --font-carved: 'Cinzel Decorative', 'Cinzel', serif;
+  --color-carved: #80828b; /* blue-grey stone, for the entrance */
+  --color-ink-warm: #16245a;
+  --font-grotesk: 'Inter Tight', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --font-sans: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+  --ease-museum: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    background: #fff;
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+  }
+  ::selection {
+    background: var(--color-cobalt);
+    color: #fff;
+  }
+}
+
+@layer components {
+  /* Upward clip-path wipe with a gentle settle from 1.06 to 1 */
+  .reveal-img > .reveal-clip {
+    clip-path: inset(100% 0 0 0);
+    transition: clip-path 0.9s var(--ease-museum);
+  }
+  .reveal-img .reveal-inner {
+    transform: scale(1.06);
+    transition: transform 1.4s var(--ease-museum);
+  }
+  .reveal-img.is-in > .reveal-clip {
+    clip-path: inset(0% 0 0 0);
+  }
+  .reveal-img.is-in .reveal-inner {
+    transform: scale(1);
+  }
+
+  .fade-up {
+    opacity: 0;
+    transform: translateY(22px);
+    transition:
+      opacity 1s var(--ease-museum),
+      transform 1.1s var(--ease-museum);
+  }
+  .fade-up.is-in {
+    opacity: 1;
+    transform: none;
+  }
+
+  .title-in {
+    animation: title-in 1.1s var(--ease-museum) both;
+  }
+
+  /* Construction monogram: guides draw on, then the letter inks in */
+  .construct-draw > * {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: draw 2.4s var(--ease-museum) forwards;
+    animation-delay: calc(400ms + var(--i) * 70ms);
+  }
+  .construct-fade {
+    opacity: 0;
+    animation: ink-in 1.6s var(--ease-museum) 1.6s forwards;
+  }
+  .construct-ink {
+    opacity: 0;
+    animation: ink-in 1.8s var(--ease-museum) 1.9s forwards;
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes ink-in {
+  from {
+    opacity: 0;
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+@keyframes cue {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(200%);
+  }
+}
+
+@keyframes title-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-img > .reveal-clip,
+  .reveal-img .reveal-inner,
+  .fade-up {
+    clip-path: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+    transition: none !important;
+  }
+  .title-in {
+    animation: none;
+  }
+  .construct-draw > *,
+  .construct-fade,
+  .construct-ink {
+    animation: none;
+    opacity: 1;
+    stroke-dashoffset: 0;
+  }
+}
