@@ -19,3 +19,8 @@ logs/
 # beside it.
 /.plugins/
 /.opencode-skills/
+
+# This project uses pnpm (pnpm-lock.yaml). A second lockfile makes
+# package-manager detection ambiguous on hosts like Vercel.
+package-lock.json
+yarn.lock

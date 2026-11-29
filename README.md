@@ -68,27 +68,52 @@ imports.
 
 ## Deployment
 
-Pushing to `main` triggers `.github/workflows/deploy.yml`, which type-checks,
-builds, and publishes `dist/` to GitHub Pages. The workflow enables the Pages
-site itself on its first run, so no manual settings change is needed.
+### Vercel (primary)
 
-Live at **https://nandiiniisingh0618-cmd.github.io/editorial-ceramics-shop/**
+Import the repo at vercel.com — `vercel.json` already pins everything, so the
+defaults need no adjusting:
+
+| Setting | Value |
+|---|---|
+| Framework | Vite |
+| Install | `pnpm install --frozen-lockfile` |
+| Build | `pnpm run build` |
+| Output | `dist` |
+
+**Do not set `FIGMA_PUBLIC_URL` in the Vercel project.** `vite.config.ts` turns
+that variable into Vite's `base`; leaving it unset keeps `base` at `/`, which
+is what a root-served Vercel deployment needs. Setting it would prefix every
+asset URL and break the site.
+
+The repo uses **pnpm**, and `package.json` pins `packageManager` to
+`pnpm@10.34.3` so the install is deterministic. Do not commit a
+`package-lock.json` — two lockfiles make Vercel's package-manager detection
+ambiguous. `.gitignore` blocks it.
+
+Content-hashed files under `/assets/` are served with a one-year immutable
+`Cache-Control`; `index.html` and everything in `public/` keep Vercel's
+defaults so updates appear immediately.
+
+### GitHub Pages (also configured)
+
+`.github/workflows/deploy.yml` publishes to Pages on every push to `main`. It
+is independent of Vercel and can be deleted if Vercel is the only target —
+note that running both leaves two indexable copies of the site.
 
 ### Paths and the deployment base
 
-A GitHub Pages project site is served from `/<repo>/`, not the domain root, so
-every asset URL needs that prefix. `vite.config.ts` reads `FIGMA_PUBLIC_URL`
-into Vite's `base`, and the workflow feeds it from the Pages base URL.
+Vercel serves from the domain root, but a Pages project site serves from
+`/<repo>/`, so asset URLs must not assume either. `src/asset.ts` handles this.
 
 Vite rewrites asset references it can see — HTML attributes, CSS `url()`,
 imported modules — but **not root-absolute paths written as plain strings in
-JavaScript**. `src/asset.ts` exists for those:
+JavaScript**:
 
 ```ts
 import { asset } from '../asset'
 
-<img src={asset('img/hero-1.jpg')} />   // correct
-<img src="/img/hero-1.jpg" />           // 404s on any sub-path deploy
+<img src={asset('img/hero-1.jpg')} />   // correct everywhere
+<img src="/img/hero-1.jpg" />           // breaks on any sub-path deploy
 ```
 
 Anything under `public/` referenced from a `.ts`/`.tsx` file must go through
